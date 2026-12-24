@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Event Registration Form</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #f4f7ff;
+        }
+
+        .card {
+            width: 350px;
+            margin: 40px auto;
+            padding: 20px;
+            background: white;
+            border: 2px solid #3b82f6;
+            border-radius: 12px;
+        }
+
+        input,
+        select,
+        button {
+            width: 95%;
+            padding: 8px;
+            margin: 6px 0;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        #feedback {
+            margin-top: 15px;
+            padding: 10px;
+            font-weight: bold;
+        }
+
+        .ok {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .err {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <h2>Event Registration</h2>
+        <form id="eventForm">
+            <input type="text" id="studentName" placeholder="Name" required minlength="3">
+            <input type="email" id="email" placeholder="Email" required>
+            <input type="number" id="age" placeholder="Age (8-18)" required min="8" max="18">
+            <select id="eventName" required>
+                <option value="">Select event</option>
+                <option>Science Fair</option>
+                <option>Coding Workshop</option>
+                <option>Art Competition</option>
+                <option>Sports Day</option>
+            </select>
+            <button type="button" onclick="registerEvent()">Register Now</button>
+        </form>
+        <div id="feedback">Waiting...</div>
+    </div>
+
+    <script>
+        function registerEvent() {
+            var form = document.getElementById("eventForm");
+            var feedback = document.getElementById("feedback");
+
+            try {
+                if (!form.checkValidity()) {
+                    form.reportValidity();
+                    throw "Fill all fields correctly.";
+                }
+
+                var name = document.getElementById("studentName").value;
+                var email = document.getElementById("email").value;
+                var age = Number(document.getElementById("age").value);
+                var eventName = document.getElementById("eventName").value;
+
+                if (name.length < 3) throw "Name needs 3+ letters.";
+                if (age < 8 || age > 18) throw "Age must be 8 to 18.";
+                if (eventName === "") throw "Choose an event.";
+
+                feedback.className = "";
+                feedback.innerHTML = "Checking...";
+
+                setTimeout(function () {
+                    var pass = Math.floor(Math.random() * 9000) + 1000;
+                    feedback.className = "ok";
+                    feedback.innerHTML = "Registered! " + name + " (" + eventName + ")<br>" + email + "<br>Pass: EVT-" + pass;
+                }, 2000);
+            } catch (err) {
+                feedback.className = "err";
+                feedback.innerHTML = "Error: " + err;
+            }
+        }
+    </script>
+</body>
+
+</html>
